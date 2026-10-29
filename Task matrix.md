@@ -7,9 +7,12 @@
 | **Conexión a múltiples fuentes de datos (webs/cliente)** | L | H |
 | **Visualización del dashboard** | H | H |
 | **Creación de gráficos** | M | H |
+| **Edición de gráficos** | M | H |
 | **Creación de tareas** | M | H |
+| **Edición de tareas** | M | H |
 | **Mover las fichas mediante Drag and Drop** | H | H |
 | Importación de dashboards comunitarios/preconfigurados | L | L |
+| Exportación de dashboards comunitarios/preconfigurados | L | L |
 | **Configuración de alertas avanzadas y umbrales** | L | H |
 | **Centralización y análisis de logs con búsqueda en tiempo real** | L | H |
 | Exploración detallada con visor de registros expandible (Logs) | L | H |
