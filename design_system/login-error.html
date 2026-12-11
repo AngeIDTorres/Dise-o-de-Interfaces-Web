@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Validación y Errores de Login</title>
+  <style>
+    :root {
+      --bg-canvas: #121417;
+      --bg-surface: #181B20;
+      --bg-elevated: #1F242B;
+      --bg-brand-night: #0F172A;
+
+      --accent-primary: #D4B978;
+      --accent-primary-hover: #E2CA8F;
+
+      --text-primary: #E6EDF3;
+      --text-secondary: #9BA3AE;
+      --text-muted: #6B7280;
+
+      --border-default: #2A3038;
+
+      --status-error: #EF4444;
+      --status-error-soft: rgba(239, 68, 68, 0.12);
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-header {
+      height: 52px;
+      padding: 0 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-md);
+      background: var(--bg-brand-night);
+      border: 1px solid rgba(212, 185, 120, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .app-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .login-top .logo-badge {
+      width: 44px;
+      height: 44px;
+    }
+
+    .login-top h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .login-top p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .field-input {
+      height: 36px;
+      padding: 0 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field-input.is-error {
+      border-color: var(--status-error);
+      background: rgba(239, 68, 68, 0.06);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+
+    .field-error-msg {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #FCA5A5;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #0F172A;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: #272D36;
+    }
+
+    .form-alert-box {
+      background: var(--status-error-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: #FECACA;
+    }
+
+    .form-alert-box strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-default);
+    }
+
+    .app-footer {
+      padding: 10px 20px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-links span {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="brand-lockup">
+      <div class="logo-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M3 16c4-1 7-4 9-9 1 3 3 5 6 6-3 1-5 3-7 6-2-2-5-3-8-3z" fill="#CBD5E1" />
+          <circle cx="13" cy="11" r="1.4" fill="#D4B978" />
+          <circle cx="9.5" cy="13.5" r="1" fill="#D4B978" />
+        </svg>
+      </div>
+      <span>TARLY</span>
+    </div>
+    <div class="lang-pill">ES / EN</div>
+  </header>
+
+  <main class="app-main">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="logo-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 16c4-1 7-4 9-9 1 3 3 5 6 6-3 1-5 3-7 6-2-2-5-3-8-3z" fill="#CBD5E1" />
+            <circle cx="13" cy="11" r="1.4" fill="#D4B978" />
+            <circle cx="9.5" cy="13.5" r="1" fill="#D4B978" />
+          </svg>
+        </div>
+        <h1>Iniciar sesión en Tarly</h1>
+        <p>Accede a la monitorización de tu infraestructura</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="email">Usuario o correo electrónico</label>
+        <input id="email" class="field-input is-error" type="text" value="admin@servidor..local" />
+        <div class="field-error-msg">
+          <span>⚠</span>
+          <span>El formato del correo electrónico no es válido.</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="password">Contraseña</label>
+        <input id="password" class="field-input is-error" type="password" value="••••••••••" />
+        <div class="field-error-msg">
+          <span>⚠</span>
+          <span>La contraseña introducida no coincide con esta cuenta.</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary">Iniciar sesión</button>
+
+      <div class="form-alert-box" role="alert">
+        <span>⛔</span>
+        <div>
+          <strong>Credenciales incorrectas</strong>
+          Quedan 2 intentos antes de activar el bloqueo temporal de seguridad (15 min).
+        </div>
+      </div>
+
+      <div class="divider">O</div>
+
+      <button class="btn btn-secondary">Acceder con OIDC / SSO</button>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>Tarly v1.0.0</span>
+    <div class="footer-links">
+      <span>Docs</span>
+      <span>GitHub</span>
+    </div>
+  </footer>
+</body>
+
+</html>
