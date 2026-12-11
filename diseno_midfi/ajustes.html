@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Wireframe Lo-Fi: Ajustes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Consolas, "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .sketch-box {
+      border: 2px solid #000000;
+      border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .sketch-dashed {
+      border: 2px dashed #000000;
+      border-radius: 6px 10px 5px 9px / 9px 4px 10px 5px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .zone-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .x-box {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 2px solid #000000;
+      border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+      background:
+        linear-gradient(to top right, transparent 48%, #000 49%, #000 51%, transparent 52%),
+        linear-gradient(to bottom right, transparent 48%, #000 49%, #000 51%, transparent 52%);
+    }
+
+    .mini-box {
+      border: 1.5px solid #000000;
+      border-radius: 4px 6px 3px 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    .btn-wire {
+      border: 2px solid #000000;
+      border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* 1. SIDEBAR */
+    aside {
+      width: 260px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 12px 12px;
+      gap: 16px;
+    }
+
+    .sidebar-top,
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 10px 10px;
+    }
+
+    .nav-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 8px 4px 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .nav-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .stats-box,
+    .alerts-sidebar {
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #000000;
+      padding-bottom: 3px;
+    }
+
+    .alert-pill {
+      border: 1px dashed #000000;
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+
+    /* CONTENEDOR DERECHO */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 2. HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-wire {
+      border: 1.5px solid #000000;
+      border-radius: 5px 8px 4px 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      min-width: 220px;
+    }
+
+    /* 3. MAIN — AJUSTES */
+    main {
+      flex: 1;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .settings-layout {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    /* Submenú de categorías de ajustes */
+    .settings-tabs {
+      width: 220px;
+      flex-shrink: 0;
+      padding: 16px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 7px 4px 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .tab-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    /* Área de paneles de configuración */
+    .settings-content {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-12 {
+      grid-column: span 12;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px dashed #000000;
+      padding-bottom: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px dashed #000000;
+      padding: 7px 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-wire {
+      border: 1.5px solid #000000;
+      border-radius: 4px 7px 3px 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .table-wire {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .table-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px dashed #000000;
+      padding: 6px 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-wire {
+      border: 1.5px solid #000000;
+      padding: 5px 8px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* Barra inferior de acción (Guardar / Descartar) */
+    .save-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+
+    /* 4. FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+
+    .footer-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside,
+      .settings-tabs {
+        width: 100%;
+      }
+
+      .settings-layout {
+        flex-direction: column;
+      }
+
+      .col-6,
+      .col-12 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sketch-dashed">
+    <span class="zone-label">Sidebar / Menú lateral</span>
+
+    <div class="sidebar-top">
+      <div class="sketch-box sidebar-brand">
+        <div class="brand-left">
+          <div class="x-box" title="Logo Tarly"></div>
+          <span>TARLY</span>
+        </div>
+        <div class="mini-box" title="Colapsar menú">&lt;</div>
+      </div>
+
+      <nav class="sketch-dashed nav-list">
+        <span class="zone-label">Navegación</span>
+        <div class="nav-item">[ ] Dashboards</div>
+        <div class="nav-item">[ ] Hosts / Agentes</div>
+        <div class="nav-item">[ ] Logs (systemd/Docker)</div>
+        <div class="nav-item active">[>] Ajustes (Activo)</div>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sketch-dashed stats-box">
+        <span class="zone-label">Resumen Hosts</span>
+        <div class="stat-row"><span>Total hosts</span><strong>N</strong></div>
+        <div class="stat-row"><span>Online</span><strong>N</strong></div>
+        <div class="stat-row"><span>Offline</span><strong>N</strong></div>
+      </div>
+
+      <div class="sketch-dashed alerts-sidebar">
+        <span class="zone-label">Alertas (N)</span>
+        <div class="stat-row"><span>Críticas</span><strong>N</strong></div>
+        <div class="stat-row"><span>Avisos</span><strong>N</strong></div>
+        <div class="alert-pill">[!] Última alerta: Host A - Disco &gt;85%</div>
+        <div class="mini-box" style="text-align:center;">Ver todas las alertas</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div class="workspace">
+
+    <!-- HEADER -->
+    <header class="sketch-dashed">
+      <span class="zone-label">Header / Barra superior</span>
+
+      <div class="toolbar-group">
+        <div class="sketch-box mini-box">Ajustes del sistema (Admin)</div>
+        <div class="search-wire">Buscar ajuste / sección...</div>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="mini-box" title="Selector de idioma">ES/EN</div>
+        <div class="mini-box" title="Perfil y rol">Usuario [Admin]</div>
+      </div>
+    </header>
+
+    <!-- MAIN — AJUSTES -->
+    <main class="sketch-dashed">
+      <span class="zone-label">Main — Configuración de plataforma</span>
+
+      <div class="settings-layout">
+
+        <!-- Submenú de secciones de ajustes -->
+        <nav class="sketch-dashed settings-tabs">
+          <span class="zone-label">Secciones</span>
+          <div class="tab-item active">[>] General y Apariencia</div>
+          <div class="tab-item">[ ] Usuarios y OIDC</div>
+          <div class="tab-item">[ ] Agentes y API Keys</div>
+          <div class="tab-item">[ ] Canales Notificación</div>
+          <div class="tab-item">[ ] Retención y Disco</div>
+          <div class="tab-item">[ ] Sistema y Backups</div>
+        </nav>
+
+        <!-- Paneles de contenido (vista de arquitectura de bloques) -->
+        <section class="settings-content">
+
+          <!-- 1. General y Apariencia -->
+          <article class="sketch-box panel col-6">
+            <div class="panel-head">
+              <span>1. General y Apariencia</span>
+              <span>[RNF-05/06]</span>
+            </div>
+            <div class="field-row">
+              <span>Nombre instancia</span>
+              <span class="input-wire">[ Tarly Homelab ]</span>
+            </div>
+            <div class="field-row">
+              <span>Idioma por defecto</span>
+              <span class="input-wire">[ ES | EN ]</span>
+            </div>
+            <div class="field-row">
+              <span>Tema visual</span>
+              <span class="input-wire">[ Oscuro | Claro* ]</span>
+            </div>
+          </article>
+
+          <!-- 2. Retención y Control de Disco -->
+          <article class="sketch-box panel col-6">
+            <div class="panel-head">
+              <span>2. Retención y Disco (TimescaleDB)</span>
+              <span>[RNF-03]</span>
+            </div>
+            <div class="field-row">
+              <span>Retención históricos</span>
+              <span class="input-wire">[ 365 días ]</span>
+            </div>
+            <div class="field-row">
+              <span>Límite máximo disco (purga)</span>
+              <span class="input-wire">[ XX GB ]</span>
+            </div>
+            <div class="bar-wire">Uso actual BD: [||||----] X GB / XX GB | [ Purgar ahora ]</div>
+          </article>
+
+          <!-- 3. Usuarios, Roles y OIDC -->
+          <article class="sketch-box panel col-12">
+            <div class="panel-head">
+              <span>3. Usuarios, Roles y Autenticación (Local + OIDC)</span>
+              <span class="mini-box">[ + Nuevo Usuario ]</span>
+            </div>
+            <div class="table-wire">
+              <div class="table-row">
+                <span><strong>admin</strong> | Rol: Admin | Auth: Local</span>
+                <span>[ Editar ] [ Clave ]</span>
+              </div>
+              <div class="table-row">
+                <span><strong>guest</strong> | Rol: Invitado (Solo lectura) | Auth: OIDC</span>
+                <span>[ Editar ] [ Eliminar ]</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <span>Proveedor OIDC / SSO (Issuer URL, Client ID, Secret)</span>
+              <span class="input-wire">[ ON / OFF ] [ Configurar ]</span>
+            </div>
+            <div class="field-row">
+              <span>Seguridad login (Rate limiting / intentos fallidos)</span>
+              <span class="input-wire">[ 5 intentos / 15m ]</span>
+            </div>
+          </article>
+
+          <!-- 4. Agentes y API Keys -->
+          <article class="sketch-box panel col-6">
+            <div class="panel-head">
+              <span>4. Agentes y API Keys</span>
+              <span class="mini-box">[ + Generar Key ]</span>
+            </div>
+            <div class="field-row">
+              <span>Intervalo muestreo por defecto</span>
+              <span class="input-wire">[ 5s / 10s / 30s ]</span>
+            </div>
+            <div class="table-wire">
+              <div class="table-row">
+                <span>Host A | Key: trl_****9a | [ON]</span>
+                <span>[ Revocar ]</span>
+              </div>
+              <div class="table-row">
+                <span>Host B | Key: trl_****2f | [ON]</span>
+                <span>[ Revocar ]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Canales de Notificación -->
+          <article class="sketch-box panel col-6">
+            <div class="panel-head">
+              <span>5. Canales de Notificación</span>
+              <span class="mini-box">[ + Añadir Canal ]</span>
+            </div>
+            <div class="table-wire">
+              <div class="table-row">
+                <span>[ON] Panel Web (interno)</span>
+                <span>[ Configurar ]</span>
+              </div>
+              <div class="table-row">
+                <span>[ON] Email (SMTP)</span>
+                <span>[ Probar ] [ Editar ]</span>
+              </div>
+              <div class="table-row">
+                <span>[ON] Webhook / Agente IA</span>
+                <span>[ Probar ] [ Editar ]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Sistema, Migraciones y Backups -->
+          <article class="sketch-box panel col-12">
+            <div class="panel-head">
+              <span>6. Sistema, Migraciones y Backups</span>
+              <span>[RNF-07/08]</span>
+            </div>
+            <div class="field-row">
+              <span>Versión actual (SemVer) + Estado migraciones SQL (goose)</span>
+              <span class="mini-box">v1.0.0 | Esquema OK</span>
+            </div>
+            <div class="field-row">
+              <span>Copia de seguridad de configuración y dashboards</span>
+              <div class="toolbar-group">
+                <span class="mini-box">[ Exportar Backup ]</span>
+                <span class="mini-box">[ Restaurar ]</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+      </div>
+
+      <!-- Barra de confirmación de cambios -->
+      <div class="sketch-box save-bar">
+        <span>Zona de estado: cambios sin guardar / mensaje de confirmación</span>
+        <div class="toolbar-group">
+          <div class="mini-box">[ Descartar ]</div>
+          <div class="btn-wire">[ Guardar Cambios ]</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="sketch-dashed">
+      <span class="zone-label">Footer</span>
+      <div class="footer-group">
+        <div class="mini-box">WS: Conectado</div>
+        <div class="mini-box">Versión (SemVer)</div>
+      </div>
+      <div class="footer-group">
+        <div class="mini-box">Docs</div>
+        <div class="mini-box">GitHub</div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

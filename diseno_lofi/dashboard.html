@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Wireframe Lo-Fi: Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Consolas, "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .sketch-box {
+      border: 2px solid #000000;
+      border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .sketch-dashed {
+      border: 2px dashed #000000;
+      border-radius: 6px 10px 5px 9px / 9px 4px 10px 5px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .zone-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .x-box {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 2px solid #000000;
+      border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+      background:
+        linear-gradient(to top right, transparent 48%, #000 49%, #000 51%, transparent 52%),
+        linear-gradient(to bottom right, transparent 48%, #000 49%, #000 51%, transparent 52%);
+    }
+
+    .mini-box {
+      border: 1.5px solid #000000;
+      border-radius: 4px 6px 3px 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    .btn-wire {
+      border: 2px solid #000000;
+      border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* SIDEBAR */
+    aside {
+      width: 240px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 12px 12px;
+      gap: 16px;
+    }
+
+    .sidebar-top,
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+    }
+
+    .nav-list,
+    .stats-box,
+    .alerts-sidebar,
+    .quick-actions {
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .nav-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 8px 4px 7px;
+      padding: 7px 10px;
+    }
+
+    .nav-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #000000;
+      padding-bottom: 3px;
+    }
+
+    .edit-only-box {
+      padding: 14px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .edit-row .mini-box {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    /* WORKSPACE */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grid-canvas {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .widget {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 100px;
+    }
+
+    .widget-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px dashed #000000;
+      padding-bottom: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .widget-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .placeholder-box {
+      width: 100%;
+      height: 110px;
+      border: 1.5px dashed #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .rows {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    .row-wire {
+      border: 1px dashed #000000;
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .resize-hint {
+      align-self: flex-end;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .col-3 {
+      grid-column: span 3;
+    }
+
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-8 {
+      grid-column: span 8;
+    }
+
+    /* FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside {
+        width: 100%;
+      }
+
+      .col-3,
+      .col-4,
+      .col-6,
+      .col-8 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sketch-dashed">
+    <span class="zone-label">Sidebar</span>
+
+    <div class="sidebar-top">
+      <div class="sketch-box sidebar-brand">
+        <div class="x-box" title="Logo"></div>
+        <div class="mini-box">&lt;</div>
+      </div>
+
+      <nav class="sketch-dashed nav-list">
+        <span class="zone-label">Menú</span>
+        <div class="nav-item active">Dashboards</div>
+        <div class="nav-item">Hosts</div>
+        <div class="nav-item">Logs</div>
+        <div class="nav-item">Alertas</div>
+        <div class="nav-item">Ajustes</div>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sketch-dashed stats-box">
+        <span class="zone-label">Hosts</span>
+        <div class="stat-row"><span>Total</span><span>N</span></div>
+        <div class="stat-row"><span>Online</span><span>N</span></div>
+        <div class="stat-row"><span>Offline</span><span>N</span></div>
+      </div>
+
+      <div class="sketch-dashed alerts-sidebar">
+        <span class="zone-label">Alertas</span>
+        <div class="stat-row"><span>Críticas</span><span>N</span></div>
+        <div class="stat-row"><span>Avisos</span><span>N</span></div>
+        <div class="mini-box" style="text-align:center;">Ver alertas</div>
+      </div>
+
+      <div class="sketch-dashed quick-actions">
+        <span class="zone-label">Edición</span>
+        <div class="btn-wire">Modo Edición</div>
+
+        <div class="sketch-dashed edit-only-box">
+          <span class="zone-label">Solo edición</span>
+          <div class="mini-box" style="text-align:center;">+ Widget</div>
+          <div class="edit-row">
+            <div class="mini-box">Import</div>
+            <div class="mini-box">Export</div>
+          </div>
+          <div class="btn-wire">Guardar</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR DERECHO -->
+  <div class="workspace">
+
+    <!-- HEADER -->
+    <header class="sketch-dashed">
+      <span class="zone-label">Header</span>
+
+      <div class="toolbar-group">
+        <div class="mini-box">Dashboard v</div>
+        <div class="mini-box">Host v</div>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="mini-box">Tiempo</div>
+        <div class="mini-box">ES/EN</div>
+        <div class="mini-box">Usuario</div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="sketch-dashed">
+      <span class="zone-label">Main — Rejilla</span>
+
+      <div class="grid-canvas">
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head"><span>CPU</span><span>Host</span></div>
+          <div class="widget-body"><strong>KPI</strong></div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head"><span>RAM</span><span>Host</span></div>
+          <div class="widget-body"><strong>KPI</strong></div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head"><span>Disco</span><span>Host</span></div>
+          <div class="widget-body"><strong>KPI</strong></div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head"><span>Red</span><span>Host</span></div>
+          <div class="widget-body"><strong>KPI</strong></div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-6">
+          <div class="widget-head"><span>Gráfica 1</span><span>Multihost</span></div>
+          <div class="widget-body">
+            <div class="placeholder-box">Gráfica</div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-6">
+          <div class="widget-head"><span>Gráfica 2</span><span>Multihost</span></div>
+          <div class="widget-body">
+            <div class="placeholder-box">Gráfica</div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head"><span>Ping Web</span><span>HTTP</span></div>
+          <div class="widget-body">
+            <div class="rows">
+              <div class="row-wire"><span>URL 1</span><span>ms</span></div>
+              <div class="row-wire"><span>URL 2</span><span>ms</span></div>
+              <div class="row-wire"><span>URL 3</span><span>ms</span></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head"><span>Docker</span><span>Host</span></div>
+          <div class="widget-body">
+            <div class="rows">
+              <div class="row-wire"><span>Contenedor 1</span><span>Estado</span></div>
+              <div class="row-wire"><span>Contenedor 2</span><span>Estado</span></div>
+              <div class="row-wire"><span>Contenedor 3</span><span>Estado</span></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head"><span>Servicios</span><span>Red</span></div>
+          <div class="widget-body">
+            <div class="rows">
+              <div class="row-wire"><span>Servicio 1</span><span>Estado</span></div>
+              <div class="row-wire"><span>Servicio 2</span><span>Estado</span></div>
+              <div class="row-wire"><span>SSH</span><span>N</span></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-8">
+          <div class="widget-head"><span>Logs</span><span>Filtro</span></div>
+          <div class="widget-body">
+            <div class="rows">
+              <div class="row-wire"><span>Log 1</span><span>Nivel</span></div>
+              <div class="row-wire"><span>Log 2</span><span>Nivel</span></div>
+              <div class="row-wire"><span>Log 3</span><span>Nivel</span></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head"><span>Hosts</span><span>Estado</span></div>
+          <div class="widget-body">
+            <div class="rows">
+              <div class="row-wire"><span>Host 1</span><span>ON</span></div>
+              <div class="row-wire"><span>Host 2</span><span>ON</span></div>
+              <div class="row-wire"><span>Host 3</span><span>OFF</span></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="sketch-dashed">
+      <span class="zone-label">Footer</span>
+      <div class="footer-links">
+        <div class="mini-box">WS</div>
+        <div class="mini-box">Versión</div>
+      </div>
+      <div class="footer-links">
+        <div class="mini-box">Docs</div>
+        <div class="mini-box">GitHub</div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

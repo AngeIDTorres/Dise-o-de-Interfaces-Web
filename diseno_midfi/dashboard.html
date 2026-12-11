@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Wireframe Lo-Fi: Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Consolas, "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .sketch-box {
+      border: 2px solid #000000;
+      border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .sketch-dashed {
+      border: 2px dashed #000000;
+      border-radius: 6px 10px 5px 9px / 9px 4px 10px 5px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .zone-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .x-box {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 2px solid #000000;
+      border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+      background:
+        linear-gradient(to top right, transparent 48%, #000 49%, #000 51%, transparent 52%),
+        linear-gradient(to bottom right, transparent 48%, #000 49%, #000 51%, transparent 52%);
+    }
+
+    .mini-box {
+      border: 1.5px solid #000000;
+      border-radius: 4px 6px 3px 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    .btn-wire {
+      border: 2px solid #000000;
+      border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* 1. SIDEBAR */
+    aside {
+      width: 260px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 12px 12px;
+      gap: 16px;
+    }
+
+    .sidebar-top,
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 10px 10px;
+    }
+
+    .nav-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 8px 4px 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .nav-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .stats-box,
+    .alerts-sidebar {
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #000000;
+      padding-bottom: 3px;
+    }
+
+    .alert-pill {
+      border: 1px dashed #000000;
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+
+    .quick-actions {
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-only-box {
+      padding: 14px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .edit-row .mini-box {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      padding: 5px 4px;
+    }
+
+    /* CONTENEDOR DERECHO */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 2. HEADER / TOOLBAR */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 3. MAIN — CANVAS GRIDSTACK */
+    main {
+      flex: 1;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-canvas {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .widget {
+      padding: 10px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 110px;
+    }
+
+    .widget-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px dashed #000000;
+      padding-bottom: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    .widget-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 12px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .chart-placeholder {
+      width: 100%;
+      height: 120px;
+      border: 1.5px dashed #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    .list-lines {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      font-size: 11px;
+    }
+
+    .list-row {
+      border: 1px dashed #000000;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .uptime-bar {
+      width: 100%;
+      border: 1.5px solid #000000;
+      padding: 3px 6px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .resize-hint {
+      align-self: flex-end;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .col-3 {
+      grid-column: span 3;
+    }
+
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-8 {
+      grid-column: span 8;
+    }
+
+    /* 4. FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+
+    .footer-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside {
+        width: 100%;
+      }
+
+      .col-3,
+      .col-4,
+      .col-6,
+      .col-8 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sketch-dashed">
+    <span class="zone-label">Sidebar / Menú lateral</span>
+
+    <div class="sidebar-top">
+      <!-- Marca + colapsar -->
+      <div class="sketch-box sidebar-brand">
+        <div class="brand-left">
+          <div class="x-box" title="Logo Tarly"></div>
+          <span>TARLY</span>
+        </div>
+        <div class="mini-box" title="Colapsar menú">&lt;</div>
+      </div>
+
+      <!-- Navegación principal -->
+      <nav class="sketch-dashed nav-list">
+        <span class="zone-label">Navegación</span>
+        <div class="nav-item active">[>] Dashboards (Activo)</div>
+        <div class="nav-item">[ ] Hosts / Agentes</div>
+        <div class="nav-item">[ ] Logs (systemd/Docker)</div>
+        <div class="nav-item">[ ] Ajustes</div>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <!-- 1. Resumen rápido de hosts -->
+      <div class="sketch-dashed stats-box">
+        <span class="zone-label">Resumen Hosts</span>
+        <div class="stat-row"><span>Total hosts</span><strong>N</strong></div>
+        <div class="stat-row"><span>Online</span><strong>N</strong></div>
+        <div class="stat-row"><span>Offline</span><strong>N</strong></div>
+      </div>
+
+      <!-- 2. Alertas activas (entre Resumen Hosts y Edición) -->
+      <div class="sketch-dashed alerts-sidebar">
+        <span class="zone-label">Alertas (N)</span>
+        <div class="stat-row"><span>Críticas</span><strong>N</strong></div>
+        <div class="stat-row"><span>Avisos</span><strong>N</strong></div>
+        <div class="alert-pill">[!] Última alerta: Host A - Disco &gt;85%</div>
+        <div class="mini-box" style="text-align:center;">Ver todas las alertas</div>
+      </div>
+
+      <!-- 3. Acciones de edición (Admin) -->
+      <div class="sketch-dashed quick-actions">
+        <span class="zone-label">Edición (Admin)</span>
+        <div class="btn-wire">[ Modo Edición: ON / OFF ]</div>
+
+        <!-- Solo visibles cuando Modo Edición = ON -->
+        <div class="sketch-dashed edit-only-box">
+          <span class="zone-label">Solo en Modo Edición</span>
+          <div class="mini-box" style="text-align:center;">[ + Añadir Widget ]</div>
+          <div class="edit-row">
+            <div class="mini-box">Import JSON</div>
+            <div class="mini-box">Export JSON</div>
+          </div>
+          <div class="btn-wire">[ Guardar ]</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div class="workspace">
+
+    <!-- HEADER / TOOLBAR -->
+    <header class="sketch-dashed">
+      <span class="zone-label">Header / Barra superior</span>
+
+      <div class="toolbar-group">
+        <div class="sketch-box mini-box">Dashboard: [ Nombre v ]</div>
+        <div class="mini-box">Filtro Host: [ Todos v ]</div>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="mini-box">[ Live WS | 1h | 24h | 7d ]</div>
+        <div class="mini-box" title="Selector de idioma">ES/EN</div>
+        <div class="mini-box" title="Perfil y rol">Usuario [Rol]</div>
+      </div>
+    </header>
+
+    <!-- MAIN / LIENZO GRIDSTACK -->
+    <main class="sketch-dashed">
+      <span class="zone-label">Main — Lienzo Dashboard (Rejilla Gridstack.js multihost)</span>
+
+      <div class="grid-canvas">
+
+        <!-- FILA 1: Widgets KPI / Gauge -->
+        <article class="sketch-box widget col-3">
+          <div class="widget-head">
+            <span>[::] KPI / Gauge: CPU</span>
+            <span>[Host A]</span>
+          </div>
+          <div class="widget-body">
+            <strong>[ O ] % Uso CPU</strong>
+            <small>Carga + núcleos en vivo</small>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head">
+            <span>[::] KPI / Barra: RAM</span>
+            <span>[Host A]</span>
+          </div>
+          <div class="widget-body">
+            <strong>[||||---] Usada / Total</strong>
+            <small>Memoria + swap en vivo</small>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head">
+            <span>[::] KPI: Disco</span>
+            <span>[Host B]</span>
+          </div>
+          <div class="widget-body">
+            <strong>[|||||--] Ocupado / Libre</strong>
+            <small>Previsión agotamiento</small>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-3">
+          <div class="widget-head">
+            <span>[::] KPI: Tráfico Red</span>
+            <span>[Host B]</span>
+          </div>
+          <div class="widget-body">
+            <strong>↓ RX / ↑ TX (Mbps)</strong>
+            <small>Interfaz en tiempo real</small>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <!-- FILA 2: Gráficas temporales en Canvas -->
+        <article class="sketch-box widget col-6">
+          <div class="widget-head">
+            <span>[::] Gráfica Serie Temporal (CPU / RAM)</span>
+            <span>[Multihost]</span>
+          </div>
+          <div class="widget-body">
+            <div class="chart-placeholder">
+              Gráfica Líneas / Área en Canvas (ECharts / uPlot)<br />
+              Histórico + actualización WebSocket
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-6">
+          <div class="widget-head">
+            <span>[::] Gráfica Red / I/O Disco</span>
+            <span>[Multihost]</span>
+          </div>
+          <div class="widget-body">
+            <div class="chart-placeholder">
+              Gráfica Evolución de Tráfico / Picos de Red<br />
+              Detección de congestión o anomalías
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <!-- FILA 3: Ping Web, Contenedores Docker y Seguridad/Servicios -->
+        <article class="sketch-box widget col-4">
+          <div class="widget-head">
+            <span>[::] Ping Web / Uptime HTTP</span>
+            <span>[Monitor URL]</span>
+          </div>
+          <div class="widget-body">
+            <div class="list-lines">
+              <div class="list-row"><span>https://web-1.org</span><strong>200 | 24ms</strong></div>
+              <div class="list-row"><span>https://api.app.io</span><strong>200 | 61ms</strong></div>
+              <div class="list-row"><span>https://demo.local</span><strong>DOWN | --</strong></div>
+            </div>
+            <div class="uptime-bar">[ |||||||||||||||x||| ] 99.4%</div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head">
+            <span>[::] Estado Contenedores Docker</span>
+            <span>[Host A]</span>
+          </div>
+          <div class="widget-body">
+            <div class="list-lines">
+              <div class="list-row"><span>nginx-proxy</span><strong>[UP] CPU/RAM</strong></div>
+              <div class="list-row"><span>postgres-tsdb</span><strong>[UP] CPU/RAM</strong></div>
+              <div class="list-row"><span>backup-worker</span><strong>[STOP]</strong></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head">
+            <span>[::] Servicios &amp; Seguridad Red</span>
+            <span>[systemd / SSH]</span>
+          </div>
+          <div class="widget-body">
+            <div class="list-lines">
+              <div class="list-row"><span>systemd: sshd</span><strong>[ACTIVE]</strong></div>
+              <div class="list-row"><span>systemd: docker</span><strong>[ACTIVE]</strong></div>
+              <div class="list-row"><span>Intentos SSH fallidos</span><strong>N / 1h</strong></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <!-- FILA 4: Logs en vivo + Estado general de Hosts -->
+        <article class="sketch-box widget col-8">
+          <div class="widget-head">
+            <span>[::] Visor de Logs (systemd / Docker)</span>
+            <span>[Filtro fuente / nivel / búsqueda]</span>
+          </div>
+          <div class="widget-body">
+            <div class="list-lines">
+              <div class="list-row"><span>[TIMESTAMP] [Host A] [systemd] — Servicio
+                  reiniciado...</span><span>INFO</span></div>
+              <div class="list-row"><span>[TIMESTAMP] [Host B] [docker] — Contenedor
+                  conectado...</span><span>WARN</span></div>
+              <div class="list-row"><span>[TIMESTAMP] [Host A] [docker] — Error de conexión...</span><span>ERR</span>
+              </div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+        <article class="sketch-box widget col-4">
+          <div class="widget-head">
+            <span>[::] Estado / Inventario de Hosts</span>
+            <span>[Resumen]</span>
+          </div>
+          <div class="widget-body">
+            <div class="list-lines">
+              <div class="list-row"><span>Host A (Linux)</span><strong>[ON] 14d</strong></div>
+              <div class="list-row"><span>Host B (Linux)</span><strong>[ON] 42d</strong></div>
+              <div class="list-row"><span>Host C (Windows)</span><strong>[OFF] --</strong></div>
+            </div>
+          </div>
+          <span class="resize-hint">◢</span>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="sketch-dashed">
+      <span class="zone-label">Footer</span>
+      <div class="footer-group">
+        <div class="mini-box">WS: Conectado</div>
+        <div class="mini-box">Versión (SemVer)</div>
+      </div>
+      <div class="footer-group">
+        <div class="mini-box">Docs</div>
+        <div class="mini-box">GitHub</div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

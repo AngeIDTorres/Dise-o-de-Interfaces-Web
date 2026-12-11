@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Wireframe Lo-Fi: Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Consolas, "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .sketch-box {
+      border: 2px solid #000000;
+      border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .sketch-dashed {
+      border: 2px dashed #000000;
+      border-radius: 6px 10px 5px 9px / 9px 4px 10px 5px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .zone-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* 1. HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      min-height: 64px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .x-box {
+      width: 38px;
+      height: 38px;
+      border: 2px solid #000000;
+      border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+      background:
+        linear-gradient(to top right, transparent 48%, #000 49%, #000 51%, transparent 52%),
+        linear-gradient(to bottom right, transparent 48%, #000 49%, #000 51%, transparent 52%);
+    }
+
+    .brand-text {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .mini-box {
+      border: 1.5px solid #000000;
+      border-radius: 4px 6px 3px 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ffffff;
+    }
+
+    /* 2. MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .card-header .x-box {
+      width: 56px;
+      height: 56px;
+    }
+
+    .form-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 14px 14px;
+    }
+
+    .input-wire {
+      border: 2px solid #000000;
+      border-radius: 5px 9px 4px 8px / 7px 3px 8px 4px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .btn-wire {
+      border: 2px solid #000000;
+      border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 3px 3px 0 #000000;
+      background: #ffffff;
+    }
+
+    .alert-zone {
+      padding: 10px 12px;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-top: 2px dashed #000000;
+    }
+
+    .alt-access {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 14px 14px;
+    }
+
+    /* 3. FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="sketch-dashed">
+    <span class="zone-label">Header</span>
+    <div class="header-brand">
+      <div class="x-box" title="Logo Tarly"></div>
+      <span class="brand-text">LOGO + NOMBRE (TARLY)</span>
+    </div>
+    <div class="mini-box" title="Selector de idioma">ES/EN</div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="sketch-dashed">
+    <span class="zone-label">Main — Área centrada</span>
+
+    <section class="sketch-box login-card">
+      <span class="zone-label">Contenedor Login</span>
+
+      <!-- Cabecera de tarjeta -->
+      <div class="sketch-dashed card-header">
+        <div class="x-box"></div>
+        <strong>Identidad / Título acceso</strong>
+        <small>Subtítulo breve de la instancia</small>
+      </div>
+
+      <!-- Bloque login local -->
+      <div class="sketch-dashed form-area">
+        <span class="zone-label">Login local (RF-01)</span>
+        <div class="input-wire">Campo: Usuario / Email</div>
+        <div class="input-wire">Campo: Contraseña</div>
+        <div class="btn-wire">[ Botón: Iniciar sesión ]</div>
+        <div class="sketch-dashed alert-zone">
+          Zona de mensajes: error de credenciales / bloqueo (rate limiting)
+        </div>
+      </div>
+
+      <div class="divider">O</div>
+
+      <!-- Bloque acceso OIDC -->
+      <div class="sketch-dashed alt-access">
+        <span class="zone-label">Acceso externo</span>
+        <div class="btn-wire">[ Botón: Acceder con OIDC / SSO ]</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sketch-dashed">
+    <span class="zone-label">Footer</span>
+    <div class="mini-box">Versión (SemVer) / Estado servidor</div>
+    <div class="footer-links">
+      <div class="mini-box">Docs</div>
+      <div class="mini-box">GitHub</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

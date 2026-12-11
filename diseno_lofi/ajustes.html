@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarly — Wireframe Lo-Fi: Ajustes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Consolas, "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .sketch-box {
+      border: 2px solid #000000;
+      border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .sketch-dashed {
+      border: 2px dashed #000000;
+      border-radius: 6px 10px 5px 9px / 9px 4px 10px 5px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .zone-label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .x-box {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 2px solid #000000;
+      border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+      background:
+        linear-gradient(to top right, transparent 48%, #000 49%, #000 51%, transparent 52%),
+        linear-gradient(to bottom right, transparent 48%, #000 49%, #000 51%, transparent 52%);
+    }
+
+    .mini-box {
+      border: 1.5px solid #000000;
+      border-radius: 4px 6px 3px 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    .btn-wire {
+      border: 2px solid #000000;
+      border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* SIDEBAR */
+    aside {
+      width: 240px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 12px 12px;
+      gap: 16px;
+    }
+
+    .sidebar-top,
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+    }
+
+    .nav-list,
+    .stats-box,
+    .alerts-sidebar {
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .nav-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 8px 4px 7px;
+      padding: 7px 10px;
+    }
+
+    .nav-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #000000;
+      padding-bottom: 3px;
+    }
+
+    /* WORKSPACE */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .input-wire {
+      border: 1.5px solid #000000;
+      border-radius: 4px 7px 3px 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      min-width: 140px;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .settings-layout {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .settings-tabs {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .tab-item {
+      border: 1.5px solid #000000;
+      border-radius: 5px 7px 4px 6px;
+      padding: 7px 10px;
+    }
+
+    .tab-item.active {
+      border-width: 2px;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .settings-content {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .panel {
+      min-height: 120px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-12 {
+      grid-column: span 12;
+    }
+
+    .save-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside,
+      .settings-tabs {
+        width: 100%;
+      }
+
+      .settings-layout {
+        flex-direction: column;
+      }
+
+      .col-6,
+      .col-12 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sketch-dashed">
+    <span class="zone-label">Sidebar</span>
+
+    <div class="sidebar-top">
+      <div class="sketch-box sidebar-brand">
+        <div class="x-box" title="Logo"></div>
+        <div class="mini-box">&lt;</div>
+      </div>
+
+      <nav class="sketch-dashed nav-list">
+        <span class="zone-label">Menú</span>
+        <div class="nav-item">Dashboards</div>
+        <div class="nav-item">Hosts</div>
+        <div class="nav-item">Logs</div>
+        <div class="nav-item">Alertas</div>
+        <div class="nav-item active">Ajustes</div>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sketch-dashed stats-box">
+        <span class="zone-label">Hosts</span>
+        <div class="stat-row"><span>Total</span><span>N</span></div>
+        <div class="stat-row"><span>Online</span><span>N</span></div>
+        <div class="stat-row"><span>Offline</span><span>N</span></div>
+      </div>
+
+      <div class="sketch-dashed alerts-sidebar">
+        <span class="zone-label">Alertas</span>
+        <div class="stat-row"><span>Críticas</span><span>N</span></div>
+        <div class="stat-row"><span>Avisos</span><span>N</span></div>
+        <div class="mini-box" style="text-align:center;">Ver alertas</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR DERECHO -->
+  <div class="workspace">
+
+    <!-- HEADER -->
+    <header class="sketch-dashed">
+      <span class="zone-label">Header</span>
+
+      <div class="toolbar-group">
+        <div class="mini-box">Ajustes</div>
+        <div class="input-wire">Buscar</div>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="mini-box">ES/EN</div>
+        <div class="mini-box">Usuario</div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="sketch-dashed">
+      <span class="zone-label">Main — Ajustes</span>
+
+      <div class="settings-layout">
+
+        <nav class="sketch-dashed settings-tabs">
+          <span class="zone-label">Secciones</span>
+          <div class="tab-item active">General</div>
+          <div class="tab-item">Usuarios / OIDC</div>
+          <div class="tab-item">Agentes</div>
+          <div class="tab-item">Notificaciones</div>
+          <div class="tab-item">Retención</div>
+          <div class="tab-item">Sistema</div>
+        </nav>
+
+        <section class="settings-content">
+          <div class="sketch-box panel col-6">General</div>
+          <div class="sketch-box panel col-6">Retención</div>
+          <div class="sketch-box panel col-12">Usuarios y OIDC</div>
+          <div class="sketch-box panel col-6">Agentes</div>
+          <div class="sketch-box panel col-6">Notificaciones</div>
+          <div class="sketch-box panel col-12">Sistema</div>
+        </section>
+
+      </div>
+
+      <div class="sketch-box save-bar">
+        <span>Estado</span>
+        <div class="toolbar-group">
+          <div class="mini-box">Descartar</div>
+          <div class="btn-wire">Guardar</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="sketch-dashed">
+      <span class="zone-label">Footer</span>
+      <div class="footer-links">
+        <div class="mini-box">WS</div>
+        <div class="mini-box">Versión</div>
+      </div>
+      <div class="footer-links">
+        <div class="mini-box">Docs</div>
+        <div class="mini-box">GitHub</div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>
